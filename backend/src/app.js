@@ -3,12 +3,17 @@ require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 const { pool, connectDB } = require("./config/database");
+const monitorRouter = require("./routes/monitor");
 
 const app = express();
+
 app.disable("x-powered-by");
 
 app.use(cors());
 app.use(express.json());
+
+
+app.use("/", monitorRouter);
 
 // Health check: deploy ke baad yahi hit karke dekhenge ki server + DB zinda hai
 app.get("/health", async (req, res) => {
