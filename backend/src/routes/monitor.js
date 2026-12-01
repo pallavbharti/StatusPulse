@@ -3,7 +3,7 @@ const monitorRouter = express.Router();
 const { pool } = require("../config/database");
 const { adminAuth } = require("../middlewares/auth");
 const { validateMonitorData } = require("../utils/validation");
-
+const { scheduleMonitor, unscheduleMonitor } = require("../config/queue");
 // Naya monitor add karo
 monitorRouter.post("/monitors", adminAuth, async (req, res) => {
   try {
@@ -16,7 +16,7 @@ monitorRouter.post("/monitors", adminAuth, async (req, res) => {
       "INSERT INTO monitors (name, url, interval_seconds) VALUES ($1, $2, $3) RETURNING *",
       [name.trim(), url, intervalSeconds]
     );
-
+    await scheduleMonitor(result.rows[0]);
     res.status(201).json({ message: "Monitor added successfully", data: result.rows[0] });
   } catch (err) {
     res.status(400).json({ message: "ERROR: " + err.message });
@@ -44,6 +44,7 @@ monitorRouter.delete("/monitors/:id", adminAuth, async (req, res) => {
     const result = await pool.query("DELETE FROM monitors WHERE id = $1 RETURNING id", [id]);
 
     if (result.rowCount === 0) {
+      await unscheduleMonitor(id);
       return res.status(404).json({ message: "Monitor not found" });
     }
 
