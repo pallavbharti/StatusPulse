@@ -1,0 +1,26 @@
+{
+  "name": "statuspulse-backend",
+  "version": "1.0.0",
+  "description": "Uptime monitoring + alerting service",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "nodemon src/app.js",
+    "worker": "node worker/checkWorker.js",
+    "dev:worker": "nodemon worker/checkWorker.js",
+    "test": "jest --runInBand"
+  },
+  "dependencies": {
+    "bullmq": "^5.34.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1",
+    "ioredis": "^5.4.1",
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "nodemon": "^3.1.7",
+    "supertest": "^7.0.0"
+  }
+}
